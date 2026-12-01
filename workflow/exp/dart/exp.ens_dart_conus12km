@@ -35,20 +35,21 @@ export SAT_USELIST=""  # check config.base on how to set up this variable
 export DO_CYC=true
 export CYC_INTERVAL=1
 for i in {0..23};    do arr[$i]="01"; done # 1hr fcst
+for i in {0..23..3}; do arr[$i]="12"; done # 12hr fcst every 3hrs
 export FCST_LEN_HRS_CYCLES="${arr[*]}"
 export HISTORY_INTERVAL=1
 export MPASOUT_TIMELEVELS="0 1"
 export POST_GROUP_TOT_NUM=1 # num of groups, the final group absorbs leftovers, the first group contains the extra f000h file
 export ENSMEAN_GROUP_TOTAL_NUM=3
 
-export IC_OFFSET=30
-export LBC_OFFSET=6
-export LBC_LENGTH=18
+export IC_OFFSET=12
+export LBC_OFFSET=12
+export LBC_LENGTH=24
 export LBC_INTERVAL=1
 export LBC_UNGRIB_GROUP_TOTAL_NUM=1
 export LBC_GROUP_TOTAL_NUM=1
 
-export RETRO_PERIOD="2024052700-2024052800"
+export RETRO_PERIOD="2024050600-2024050900"
 export LBC_CYCS="00 12"
 export COLDSTART_CYCS="00 12"   # cycles to cold start from external models
 export RECENTER_CYCS="${COLDSTART_CYCS}"

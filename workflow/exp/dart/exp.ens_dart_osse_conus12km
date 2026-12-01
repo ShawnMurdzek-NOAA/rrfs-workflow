@@ -17,7 +17,7 @@ export DO_ENSEMBLE=true
 export DO_ENSMEAN_POST=true
 export IC_ONLY=false  # interpolate GEFS/GDAS to the target mesh to provide ensemble BEC
 export DO_DETERMINISTIC=false
-export ENS_SIZE=32
+export ENS_SIZE=50
 export ZETA_LEVELS="L60.txt"
 #
 export DO_IC_LBC=false
@@ -38,6 +38,7 @@ export DART_OBS_PATH=/gpfs/f6/bil-pmp/scratch/Shawn.S.Murdzek/cloud_da_dart/RRFS
 export DO_CYC=true
 export CYC_INTERVAL=1
 for i in {0..23};    do arr[$i]="01"; done # 1hr fcst
+for i in {0..23..3}; do arr[$i]="12"; done # 12hr fcst every 3hrs
 export FCST_LEN_HRS_CYCLES="${arr[*]}"
 export HISTORY_INTERVAL=1
 export MPASOUT_TIMELEVELS="0 1"
@@ -46,7 +47,7 @@ export ENSMEAN_GROUP_TOTAL_NUM=3
 
 export IC_OFFSET=12
 export LBC_OFFSET=12
-export LBC_LENGTH=40
+export LBC_LENGTH=84
 export LBC_INTERVAL=1
 export LBC_UNGRIB_GROUP_TOTAL_NUM=1
 export LBC_GROUP_TOTAL_NUM=1
