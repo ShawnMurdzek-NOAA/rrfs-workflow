@@ -17,7 +17,7 @@ export DO_ENSEMBLE=true
 export DO_ENSMEAN_POST=true
 export IC_ONLY=false  # interpolate GEFS/GDAS to the target mesh to provide ensemble BEC
 export DO_DETERMINISTIC=false
-export ENS_SIZE=50
+export ENS_SIZE=32
 export ZETA_LEVELS="L60.txt"
 #
 export DO_IODA=true
