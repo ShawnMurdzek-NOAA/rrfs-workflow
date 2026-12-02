@@ -40,7 +40,7 @@ export RADARREFL_TIMELEVEL="00"  # 00 15 30 45 min
 export SAT_USELIST=""  # check config.base on how to set up this variable
 export DO_SPPT=false
 export DART_SKIP_IODA=true
-export DART_OBS_PATH=/gpfs/f6/bil-pmp/scratch/Shawn.S.Murdzek/cloud_da_dart/RRFSv2X_nature_run_4km/syn_obs/adpsfc_aircar_ceilometer/obs_seq
+export DART_OBS_PATH=/gpfs/f6/bil-pmp/scratch/Shawn.S.Murdzek/cloud_da_dart/RRFSv2X_nature_run_4km/syn_obs/adpsfc_aircar_ceilometer_asl/obs_seq
 
 export DO_CYC=true
 export CYC_INTERVAL=1
