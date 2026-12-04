@@ -133,6 +133,9 @@ export NODES_DART_FILTER=${NODES_DART_FILTER:-"<nodes>4:ppn=20</nodes>"}
 # DART DA half window in seconds
 export DART_DA_HALF_WINDOW=${DART_DA_HALF_WINDOW:-"2700"}
 
+# DART update
+export WALLTIME_DART_UPDATE=${WALLTIME_DART_UPDATE:-"00:10:00"}
+
 # pyDARTdiags
 export WALLTIME_DART_DIAGS=${WALLTIME_DART_DIAGS:-"00:10:00"}
 
