@@ -106,7 +106,7 @@ def plot_spatial_dist_qc(obs):
 
     # Make a separate plot for each type
     for t in all_types:
-        df = obs_seq.df.loc[obs_seq.df['type'] == t, :]
+        df = obs.df.loc[obs.df['type'] == t, :]
 
         # Create figure using Lambert Conformal map projection
         fig = plt.figure(figsize=(8, 6))
