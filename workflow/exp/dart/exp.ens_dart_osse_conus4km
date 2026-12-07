@@ -187,7 +187,7 @@ case ${MACHINE} in
     export NODES_GETKF="<nodes>20:ppn=40</nodes>"
     export NODES_PREP_IC="<nodes>1:ppn=${ENS_SIZE}</nodes>"
     export NODES_SAVE_FOR_NEXT="<nodes>1:ppn=${ENS_SIZE}</nodes>"
-    export NODES_DART_FILTER="<nodes>40:ppn=20</nodes>"
+    export NODES_DART_FILTER="<nodes>20:ppn=40</nodes>"
     export WALLTIME_DART_FILTER="01:00:00"
     ;;
   "wcoss2")

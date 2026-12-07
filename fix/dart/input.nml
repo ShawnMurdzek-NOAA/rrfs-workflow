@@ -50,7 +50,7 @@
    last_obs_days            = {LAST_OBS_DAYS}
    last_obs_seconds         = {LAST_OBS_SECONDS}
    num_output_state_members = 0
-   num_output_obs_members   = {ENS_SIZE}
+   num_output_obs_members   = 0
    output_interval          = 1
    num_groups               = 1
    distributed_state        = .true.
@@ -60,7 +60,8 @@
    trace_execution          = .false.
    silence                  = .false.
 
-   stages_to_write          = 'preassim', 'output'
+   stages_to_write          = 'output'
+   single_file_out          = .false.
    output_members           = .true.
    output_mean              = .true.
    output_sd                = .true.
@@ -87,6 +88,7 @@
 
 &state_vector_io_nml
    single_precision_output    = .true.,
+   buffer_state_io            = .true.
   /
 
 &mpi_utilities_nml
@@ -94,8 +96,8 @@
 
 
 &ensemble_manager_nml
-   layout = 1
-   tasks_per_node = 36
+   layout = 2
+   tasks_per_node = 40
   /
 
 &assim_tools_nml
