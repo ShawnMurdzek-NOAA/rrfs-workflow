@@ -1,6 +1,6 @@
 #!/bin/bash
 # shellcheck disable=all
-dart_hash=3f32616f
+dart_hash=34c85e3c
 diag_hash=482f55dc
 dart2_hash=bbd0f89
 
