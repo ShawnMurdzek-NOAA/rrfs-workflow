@@ -103,6 +103,17 @@ else
             --out_fname obs_seq.out
 fi
 
+#
+#-----------------------------------------------------------------------
+#
+# Perform additional preprocessing (e.g., aircraft superobbing
+#
+#-----------------------------------------------------------------------
+#
+
+echo "ERROR: Have not added code for additional DART obs_seq.out preprocessing yet (e.g., superobbing)"
+exit 1
+
 # Save final obs_seq file
 ${cpreq} obs_seq.out "${COMOUT}/dart_obs_proc/${WGF}/obs_seq.out"
 
