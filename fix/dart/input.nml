@@ -112,6 +112,8 @@
    output_localization_diagnostics = .false.
    localization_diagnostics_file   = 'localization_diagnostics'
    print_every_nth_obs             = 0
+   special_localization_obs_types  = 'METAR_CLOUD_AMOUNT',
+   special_localization_cutoffs    = 0.02,
   /
 
 &location_nml
