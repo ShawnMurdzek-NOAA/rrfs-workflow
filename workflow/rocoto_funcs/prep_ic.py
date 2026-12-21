@@ -19,6 +19,7 @@ def prep_ic(xmlFile, expdir, do_ensemble=False, spinup_mode=0):
     do_sfc_update = os.getenv('DO_SFC_UPDATE', 'false').upper()
     sst_update_cycs = os.getenv('SST_UPDATE_CYCS', '99')
     sfc_update_look_back_hrs = os.getenv('SFC_UPDATE_LOOK_BACK_HRS', cyc_interval)
+    dart_qceff = os.getenv('DART_QCEFF', 'FALSE').upper()
 
     # Task-specific EnVars beyond the task_common_vars
     dcTaskEnv = {
@@ -28,6 +29,8 @@ def prep_ic(xmlFile, expdir, do_ensemble=False, spinup_mode=0):
         'LAKE_SOURCE_DIR': os.getenv('LAKE_SOURCE_DIR', ''),
         'NSST_SOURCE_DIR': os.getenv('NSST_SOURCE_DIR', ''),
         'DO_BLENDING': os.getenv('DO_BLENDING', 'FALSE'),
+        'DART_QCEFF': dart_qceff,
+        'COLDSTART_CYCS_DO_DA': os.getenv('COLDSTART_CYCS_DO_DA', 'FALSE').upper(),
     }
     if spinup_mode != 0:
         dcTaskEnv['SPINUP_MODE'] = f'{spinup_mode}'

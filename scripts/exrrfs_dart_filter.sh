@@ -107,7 +107,7 @@ sed -i "s={FIRST_OBS_SECONDS}=${first_obs_seconds}=" input.nml
 sed -i "s={LAST_OBS_DAYS}=${last_obs_days}=" input.nml
 sed -i "s={LAST_OBS_SECONDS}=${last_obs_seconds}=" input.nml
 sed -i "s={ASSIMILATION_PERIOD_SECONDS}=$(( 2*DART_DA_HALF_WINDOW ))=" input.nml
-sed -i "s={QCEFF_TABLE_FILENAME}=${qceff_table}=" input.nml
+sed -i "s={QCEFF_TABLE_FILENAME}=${qceff_file}=" input.nml
 
 #
 #-----------------------------------------------------------------------
@@ -133,6 +133,10 @@ if [[ ${START_TYPE} == "warm" ]] || [[ ${START_TYPE} == "cold" && ${COLDSTART_CY
   cp dart_log.out "${COMOUT}/dart_filter/${WGF}"
   cp dart_log.nml "${COMOUT}/dart_filter/${WGF}"
   cp input.nml "${COMOUT}/dart_filter/${WGF}"
+  if [[ ${DART_QCEFF^^} == "TRUE" ]]; then
+    cp ${qceff_file} "${COMOUT}/dart_filter/${WGF}"
+  fi
+
 
 else
   echo "INFO: No DA at the cold start cycle"

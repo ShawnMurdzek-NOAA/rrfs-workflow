@@ -81,6 +81,7 @@ case ${task_id} in
     module purge
     module load "rrfs/${MACHINE}.${COMPILER}"
     module load nco
+    source "${HOMErrfs}/workflow/sideload/pyDAmonitor/ush/load_pyDAmonitor.sh"
     ;;
   jedivar|hofx|getkf*)
     module purge
