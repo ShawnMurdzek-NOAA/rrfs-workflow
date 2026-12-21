@@ -83,6 +83,14 @@ ncks -A invariant.nc mpas_template.nc
 cd "${DATA}" || exit 1
 ${cpreq} "${FIXrrfs}/dart/input.nml" .
 
+# Check if QCEFF is turned on
+if [[ ${DART_QCEFF^^} == "TRUE" ]]; then
+  ${cpreq} "${FIXrrfs}/dart/qceff_table.csv" .
+  qceff_file='qceff_table.csv'  
+else
+  qceff_file=''
+fi
+
 #
 #-----------------------------------------------------------------------
 #
@@ -99,6 +107,7 @@ sed -i "s={FIRST_OBS_SECONDS}=${first_obs_seconds}=" input.nml
 sed -i "s={LAST_OBS_DAYS}=${last_obs_days}=" input.nml
 sed -i "s={LAST_OBS_SECONDS}=${last_obs_seconds}=" input.nml
 sed -i "s={ASSIMILATION_PERIOD_SECONDS}=$(( 2*DART_DA_HALF_WINDOW ))=" input.nml
+sed -i "s={QCEFF_TABLE_FILENAME}=${qceff_table}=" input.nml
 
 #
 #-----------------------------------------------------------------------
