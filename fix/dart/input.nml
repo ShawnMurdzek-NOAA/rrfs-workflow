@@ -2,7 +2,7 @@
    /
 
 &algorithm_info_nml
-   qceff_table_filename = ''
+   qceff_table_filename = '{QCEFF_TABLE_FILENAME}'
    /
 
 &perfect_model_obs_nml

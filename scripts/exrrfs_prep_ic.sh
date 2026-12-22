@@ -182,6 +182,18 @@ for index in "${mem_list[@]}"; do # loop through all the members
       fi
     done
   fi
+  #
+  # Clipping for DART QCEFF
+  #
+  if [[ ${DART_QCEFF^^} == "TRUE" ]]; then
+    echo "Adding clipping for QCEFF"
+    if [[ "${START_TYPE}" == "cold" ]] && [[ "${COLDSTART_CYCS_DO_DA^^}" == "TRUE" ]]; then
+      mpasin_file="${umbrella_prep_ic_mem}/init.nc"
+    elif [[ "${START_TYPE}" == "warm" ]]; then
+      mpasin_file="${umbrella_prep_ic_mem}/mpasout.nc"
+    fi
+    echo "${HOMErrfs}/workflow/tools/dart_qceff_clip_vars.sh ${mpasin_file} ${index}" >> "${CMDFILE}"
+  fi
 
 done # done for all the members
 

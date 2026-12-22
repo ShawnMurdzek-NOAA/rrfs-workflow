@@ -16,6 +16,7 @@ def dart_filter(xmlFile, expdir):
     DART_DA_HALF_WINDOW = os.getenv("DART_DA_HALF_WINDOW", 'DART_DA_HALF_WINDOW_not_defined')
     dart_skip_ioda = os.getenv('DART_SKIP_IODA', 'FALSE').upper()
     dart_obs_path = os.getenv('DART_OBS_PATH', 'DART_OBS_PATH_not_defined')
+    dart_qceff = os.getenv('DART_QCEFF', 'FALSE').upper()
     dcTaskEnv = {
         'EXTRN_MDL_SOURCE': f'{extrn_mdl_source}',
         'COLDSTART_CYCS_DO_DA': os.getenv('COLDSTART_CYCS_DO_DA', 'TRUE').upper(),
@@ -23,6 +24,7 @@ def dart_filter(xmlFile, expdir):
         'DART_DA_HALF_WINDOW': f'{DART_DA_HALF_WINDOW}',
         'DART_SKIP_IODA': dart_skip_ioda,
         'DART_OBS_PATH': dart_obs_path,
+        'DART_QCEFF': dart_qceff,
     }
     task_id = "dart_filter"
 
